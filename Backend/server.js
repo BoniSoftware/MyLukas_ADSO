@@ -22,6 +22,8 @@ const salidasRoutes = require("./routes/salidasRoutes");
 app.use("/api/salidas", salidasRoutes);
 const pagosRoutes = require("./routes/pagosRoutes");
 app.use("/api/pagos", pagosRoutes);
+const calendariosRoutes = require("./routes/calendariosRoutes");
+app.use("/api/calendarios", calendariosRoutes);
 
 // MONGODB
 mongoose

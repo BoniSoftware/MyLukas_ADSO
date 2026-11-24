@@ -106,16 +106,6 @@ function Pagos() {
     });
   };
 
-  // CANCELAR EDICIÓN
-  const cancelarEdicion = () => {
-    setForm({
-      descripcion: "",
-      vinculo: "",
-    });
-    setEditando(false);
-    setPagoId(null);
-  };
-
   // ELIMINAR VÍNCULO
   const eliminarPagos = async (id) => {
     const confirmar = window.confirm(
