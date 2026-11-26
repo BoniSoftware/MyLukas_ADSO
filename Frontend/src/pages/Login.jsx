@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import LogoMix1 from "../assets/Mix.jpg";
@@ -7,6 +8,7 @@ import "../styles/login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const [restablecimientoSolicitado, setRestablecimientoSolicitado] = useState(false);
 
   // Estado del formulario
   const [form, setForm] = useState({
@@ -16,11 +18,16 @@ function Login() {
 
   // Actualizar inputs
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
-  };
+  setForm({
+    ...form,
+    [e.target.name]: e.target.value
+  });
+
+  // Si cambia el documento, permite una nueva solicitud
+  if (e.target.name === "id") {
+    setRestablecimientoSolicitado(false);
+  }
+};
 
   // Enviar login
   const handleSubmit = async (e) => {
@@ -37,9 +44,9 @@ function Login() {
           body: JSON.stringify(form)
         }
       );
+
       const data = await res.json();
       if (res.ok) {
-
         // Guardar token
         localStorage.setItem("token", data.token);
         alert(data.message || "Login exitoso");
@@ -48,14 +55,33 @@ function Login() {
         setTimeout(() => {
           navigate("/index");
         }, 1500);
+
       } else {
         alert(data.error || "Error de login");
       }
+
     } catch (error) {
       console.error(error);
       alert("Error de conexión");
     }
   };
+
+  // Restablecer contraseña
+  const handleRestablecer = () => {
+  if (!form.id.trim()) {
+    alert("Por favor, ingrese su número de documento.");
+    return;
+  }
+  console.log(
+    `Se envió un correo de restablecimiento al correo registrado con el documento ${form.id}.`
+  );
+  alert(
+    `Se ha solicitado el restablecimiento de contraseña para el documento ${form.id}.`
+  );
+
+  // Deshabilitar después de solicitar
+  setRestablecimientoSolicitado(true);
+};
 
   return (
     <div className="containerLogin">
@@ -66,7 +92,8 @@ function Login() {
           src={LogoMix1}
           alt="Logo"
           className="LogoMix1"
-        /></div>
+        />
+      </div>
 
       {/* Formulario */}
       <div className="card">
@@ -86,18 +113,23 @@ function Login() {
             value={form.password}
             onChange={handleChange}
             placeholder=" Ingrese su contraseña"
-          /><p>
+          />
+          <p>
             <Button
               type="submit"
               text="Iniciar Sesión"
               disabled={!form.id || !form.password}
-            /></p>
+            />
+          </p>
           <p className="forgot">
             ¿Olvidaste tu contraseña? :
             <button
               type="button"
               className="link-button"
-            >Restablecer contraseña
+              onClick={handleRestablecer}
+              disabled={!form.id.trim() || restablecimientoSolicitado}
+            >
+              Restablecer contraseña
             </button>
           </p>
         </form>

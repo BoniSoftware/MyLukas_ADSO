@@ -19,7 +19,7 @@ function Entradas() {
   });
 
   const [editando, setEditando] = useState(false);
-   const [entradaId, setEntradaId] = useState(null);
+  const [entradaId, setEntradaId] = useState(null);
 
   // OBTENER ENTRADAS
   const obtenerEntradas = async () => {
