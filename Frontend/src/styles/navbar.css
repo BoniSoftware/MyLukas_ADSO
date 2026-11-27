@@ -10,12 +10,10 @@
     padding-right: 2%;
     border-radius: 30px;
 }
-
 .nav {
     display: flex;
     gap: 5px;
 }
-
 /* ESTADO HABILITADO */
 .btn-outline.habilitado {
     display: inline-block;
@@ -30,7 +28,6 @@
     font-size: inherit;
     transition: all 0.3s ease;
 }
-
 /* ESTADO DESHABILITADO */
 .btn-outline.deshabilitado {
     display: inline-block;
@@ -44,20 +41,17 @@
     font-family: inherit;
     font-size: inherit;
 }
-
 /* EVITAR CAMBIOS DE APARIENCIA EN DESHABILITADOS */
 .btn-outline.deshabilitado:hover {
     background-color: transparent;
     border-color: transparent;
 }
-
 /* IMAGEN USUARIO */
 .Usuario {
     width: 45px;
     height: 45px;
     border-radius: 40px;
 }
-
 .brand {
     font-size: 18px;
     font-weight: 600;

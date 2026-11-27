@@ -1,9 +1,9 @@
 import { useState } from "react";
 import "../styles/homecarrusel.css";
 
-import img0 from "../assets/Mix.jpg";
-import img1 from "../assets/Entradas.jpg";
-import img2 from "../assets/Salidas.jpg";
+import img0 from "../assets/Mix.gif";
+import img1 from "../assets/Entradas.gif";
+import img2 from "../assets/Salidas.gif";
 import img3 from "../assets/Pagos.jpg";
 import img4 from "../assets/Calendario.jpg";
 import img5 from "../assets/Admin.jpg";
