@@ -4,10 +4,10 @@ import "../styles/homecarrusel.css";
 import img0 from "../assets/Mix.gif";
 import img1 from "../assets/Entradas.gif";
 import img2 from "../assets/Salidas.gif";
-import img3 from "../assets/Pagos.jpg";
-import img4 from "../assets/Calendario.jpg";
-import img5 from "../assets/Admin.jpg";
-import img6 from "../assets/Admin.jpg";
+import img3 from "../assets/Pagos.gif";
+import img4 from "../assets/Calendario.gif";
+import img5 from "../assets/Admin.gif";
+import img6 from "../assets/Admin.gif";
 
 function Homecarrusel() {
   const slides = [
@@ -16,8 +16,9 @@ function Homecarrusel() {
     { img: img2, titulo: "Salidas", texto: "El usuario asigna valores a las distintas variables creadas, se realiza operaciones como sumatorias, promedios e historial de pagos totales o discriminados por cada usuario configurado. \nAdicionalmente el usuario podrá almacenar comprobantes de pagos." },
     { img: img3, titulo: "Pagos", texto: "Modulo ideado para que el usuario tenga una herramienta donde pueda encontrar links y accesos directos de las páginas web y banca virtual, donde puedan realizar el pago de las distintas obligaciones." },
     { img: img4, titulo: "Calendario", texto: "Modulo asignado para la configuración de alertas para próximos pagos de servicios mensuales o eventuales." },
-    { img: img5, titulo: "Registro de Usuarios", texto: "Modulo de control para usuarios ADMINISTRADORES. \nEn esta modulo se registran los usuarios que tendran acceso a la aplicacion, se registra sus datos basicos y perfil de acceso." },
-    { img: img6, titulo: "Bases de Datos", texto: "Modulo de control para usuarios ADMINISTRADORES. \nRealiza consultas y descargas de bases de datos individuales y generales."}
+    { img: img6, titulo: "Bases de Datos", texto: "Modulo de control para usuarios ADMINISTRADORES. \nRealiza consultas y descargas de bases de datos individuales y generales."},
+    { img: img5, titulo: "Registro de Usuarios", texto: "Modulo de control para usuarios ADMINISTRADORES. \nEn esta modulo se registran los usuarios que tendran acceso a la aplicacion, se registra sus datos basicos y perfil de acceso." }
+    
   ];
   const [index, setIndex] = useState(0);
   const prevSlide = () => {
