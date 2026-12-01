@@ -5,6 +5,8 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import "../styles/entradas.css";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 function Entradas() {
 
   const navigate = useNavigate();
@@ -23,7 +25,7 @@ function Entradas() {
 
   // OBTENER ENTRADAS
   const obtenerEntradas = async () => {
-    try {const res = await fetch("http://localhost:8000/api/entradas");
+    try {const res = await fetch(`${API_URL}/api/entradas`);
       const data = await res.json();
       setEntradas(data);
     } catch (error) {console.error(error);}
@@ -57,14 +59,14 @@ function Entradas() {
       const datosEnviar = {...form, valor: Number(form.valor), fecha: form.fecha || new Date().toISOString(),};
 
       // ACTUALIZAR
-      if (editando) {res = await fetch(`http://localhost:8000/api/entradas/${entradaId}`,
+      if (editando) {res = await fetch(`${API_URL}/api/entradas/${entradaId}`,
           {method: "PUT", headers: {"Content-Type": "application/json"},
             body: JSON.stringify(datosEnviar)}
         );
       } else {
 
         // REGISTRAR
-        res = await fetch("http://localhost:8000/api/entradas",
+        res = await fetch(`${API_URL}/api/entradas`,
           {method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify(datosEnviar)}
         );
@@ -109,7 +111,7 @@ function Entradas() {
       "¿Eliminar entrada?"
     );
     if (!confirmar) return;
-    try {await fetch(`http://localhost:8000/api/entradas/${id}`,
+      try {await fetch(`${API_URL}/api/entradas/${id}`, 
         {method: "DELETE"}
       );
       obtenerEntradas();

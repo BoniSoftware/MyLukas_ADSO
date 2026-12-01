@@ -4,6 +4,8 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import "../styles/calendario.css";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 function Calendarios() {
 
   // ESTADOS
@@ -18,7 +20,7 @@ function Calendarios() {
 
   // OBTENER Y ORDENAR CALENDARIOS
   const obtenerCalendarios = async () => {
-    try {const res = await fetch("http://localhost:8000/api/calendarios");
+    try {const res = await fetch(`${API_URL}/api/calendarios`);
       if (!res.ok) {throw new Error("Error al consultar los calendarios");}
 
       const data = await res.json();
@@ -54,8 +56,8 @@ function Calendarios() {
 
     try {
       const url = editando
-      ? `${"http://localhost:8000/api/calendarios"}/${calendarioId}`
-      : "http://localhost:8000/api/calendarios";
+      ? `${`${API_URL}/api/calendarios`}/${calendarioId}`
+      : `${API_URL}/api/calendarios`;
 
       const res = await fetch(url, {
         method: editando ? "PUT" : "POST",
@@ -118,7 +120,7 @@ function Calendarios() {
       "¿Está seguro de eliminar esta alerta?"
     );
     if (!confirmar) return;
-    try {const res = await fetch(`${"http://localhost:8000/api/calendarios"}/${id}`, {method: "DELETE",
+    try {const res = await fetch(`${`${API_URL}/api/calendarios`}/${id}`, {method: "DELETE",
     });
       if (!res.ok) {throw new Error("No se pudo eliminar esta alerta");
       }

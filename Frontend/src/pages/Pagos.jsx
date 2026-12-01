@@ -4,6 +4,8 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import "../styles/pagos.css";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
 function Pagos() {
 
   // ESTADOS
@@ -18,7 +20,7 @@ function Pagos() {
 
   // OBTENER Y ORDENAR LOS VÍNCULOS
   const obtenerPagos = async () => {
-    try {const res = await fetch("http://localhost:8000/api/pagos");
+    try {const res = await fetch(`${API_URL}/api/pagos`);
     if (!res.ok) {throw new Error("Error al consultar los pagos");}
 
       const data = await res.json();
@@ -53,8 +55,8 @@ function Pagos() {
     }
     try {
       const url = editando
-        ? `${"http://localhost:8000/api/pagos"}/${pagoId}`
-        : "http://localhost:8000/api/pagos";
+        ? `${`${API_URL}/api/pagos`}/${pagoId}`
+        : `${API_URL}/api/pagos`;
 
       const res = await fetch(url, {
         method: editando ? "PUT" : "POST",
@@ -112,7 +114,7 @@ function Pagos() {
       "¿Está seguro de eliminar este vínculo de pago?"
     );
     if (!confirmar) return;
-    try {const res = await fetch(`${"http://localhost:8000/api/pagos"}/${id}`, {method: "DELETE",
+    try {const res = await fetch(`${`${API_URL}/api/pagos`}/${id}`, {method: "DELETE",
       });
       if (!res.ok) {throw new Error("No se pudo eliminar el vínculo");
       }
