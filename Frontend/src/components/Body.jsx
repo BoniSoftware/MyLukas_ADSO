@@ -1,9 +1,15 @@
+
 import "../styles/body.css";
+import logoMylukas from "../assets/LogoMylukas.gif";
 
 function Body() {
   return (
     <div className="body">
-      <h2>MyLukas APLICACION FINANCIERA</h2>
+      <img
+        src={logoMylukas}
+        alt="MyLukas Aplicación Financiera"
+        className="logoMylukas"
+      />
     </div>
   );
 }

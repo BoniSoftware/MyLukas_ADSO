@@ -6,7 +6,7 @@ import img1 from "../assets/Entradas.gif";
 import img2 from "../assets/Salidas.gif";
 import img3 from "../assets/Pagos.gif";
 import img4 from "../assets/Calendario.gif";
-import img5 from "../assets/Admin.gif";
+import img5 from "../assets/Dashboard.gif";
 import img6 from "../assets/Admin.gif";
 
 function Indexcarrusel() {
@@ -16,9 +16,11 @@ function Indexcarrusel() {
     { img: img2, titulo: "Salidas:", texto: "Registro de salidas y Control de gastos", ruta: "/salidas"},
     { img: img3, titulo: "Pagos Electronicos:", texto: "Gestión de pagos en línea", ruta: "/pagos"},
     { img: img4, titulo: "Calendario:", texto: "Organiza tus fechas de pagos", ruta: "/calendario"},
+    { img: img5, titulo: "Dashboard:", texto: "En una sola pantalla todos tus indicadores", ruta: "/dashboard"},
+    { img: img6, titulo: "Registro de Usuarios:", texto: "Registro de usuarios autorizados para uso de la palicacion", ruta: "/registro" },
     { img: img6, titulo: "Bases de datos:", texto: "Consulta de datos ingresados en bases de datos (Entradas, Salidas, Usuarios)", ruta: "/basedatos" },
-    { img: img5, titulo: "Registro de Usuarios:", texto: "Registro de usuarios autorizados para uso de la palicacion", ruta: "/registro" }
   ];
+  
   const [index, setIndex] = useState(0);
   const prevSlide = () => {
     setIndex(index === 0 ? slides.length - 1 : index - 1);

@@ -43,6 +43,7 @@ function Navbar() {
     "/salidas": "MODULO - Salidas de Dinero",
     "/pagos": "MODULO - Pagos Electronicos",
     "/calendario": "MODULO - Calendario de Alertas",
+    "/dashboard": "MODULO - DashBoard",
 
   }[ruta] || "MODULO";
 

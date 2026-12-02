@@ -10,6 +10,7 @@ import Entradas from "./pages/Entradas";
 import Salidas from "./pages/Salidas";
 import Pagos from "./pages/Pagos";
 import Calendario from "./pages/Calendario";
+import Dashboard from "./pages/Dashboard";
 
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
             <Route path="/salidas" element={<Salidas />} />
             <Route path="/pagos" element={<Pagos />} />
             <Route path="/calendario" element={<Calendario />} />
+            <Route path="/dashboard" element={<Dashboard />} />
           </Routes>
         <Footer/>
     </BrowserRouter>
