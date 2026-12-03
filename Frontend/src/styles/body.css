@@ -15,11 +15,11 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url("../assets/Dinero2.jpg");
+  background-image: url("../assets/Tapiz.jpg");
   background-repeat: repeat;
   background-position: center;
   background-size: 1300px;
-  opacity: 0.05;
+  opacity: 0.15;
   z-index: -1;
   pointer-events: none;
 }
