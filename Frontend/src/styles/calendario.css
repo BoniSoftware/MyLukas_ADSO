@@ -5,7 +5,7 @@
 }
 .containerCalendarios img {
   flex: 1;
-  width: 110%;
+  width: 100%;
   height: auto;
   border-radius: 40px;
 }

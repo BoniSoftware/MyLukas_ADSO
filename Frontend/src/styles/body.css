@@ -5,6 +5,23 @@ body {
   text-align: center;
   padding: 0 1%;
   margin: 0;
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* Papel tapiz transparente en todo el fondo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../assets/Dinero2.jpg");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 1300px;
+  opacity: 0.05;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .body {
@@ -23,5 +40,6 @@ body {
   height: auto;
   object-fit: contain;
 }
+
 
 

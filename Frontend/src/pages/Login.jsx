@@ -92,9 +92,7 @@ function Login() {
       {/* Imagen */}
       <div className="col">
         <img
-          src={LogoMix1}
-          alt="Logo"
-          className="LogoMix1"
+          src={LogoMix1} alt="Logo" className="LogoMix1"
         />
       </div>
 
